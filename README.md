@@ -10,7 +10,7 @@ The site is a fast, framework-free static build covering the homepage, dedicated
 
 - **Framework-free stack** — plain HTML, CSS, and vanilla JavaScript. No build step, no dependencies.
 - **Homepage** — animated hero carousel, services grid, product directory, stats, testimonials, service areas, FAQ, and contact sections.
-- **Dedicated product pages** — TallyPrime, TallyPrime Silver/Gold/Edit, Tally.ERP 9, Tally Server 9, Tally on Mobile, TallyDrive, and TallyiRA.
+- **Dedicated product pages** — TallyPrime, TallyPrime Silver/Gold, Tally.ERP 9, Tally Server 9, Tally on Mobile, TallyDrive, and TallyiRA.
 - **Blog / knowledge base** — 24 in-depth posts on TallyPrime, GST, e-Invoicing, invoicing templates, banking, and upgrades, with live search and topic filtering.
 - **Lead generation** — enquiry forms with Indian mobile validation and pre-filled WhatsApp delivery, plus a floating WhatsApp contact button.
 - **Conversion & tracking hooks** — GA4 `gtag` events for WhatsApp clicks, form starts, and form submissions.
@@ -27,7 +27,6 @@ Sanyam/
 ├── tallyprime.html                # TallyPrime overview / plan comparison
 ├── tallyprime-silver.html         # TallyPrime Silver (single-user)
 ├── tallyprime-gold.html           # TallyPrime Gold (multi-user LAN)
-├── tallyprime-edit.html           # TallyPrime Edit (annual SaaS)
 ├── tally-erp9.html                # Tally.ERP 9 (legacy)
 ├── tally-server9.html             # Tally Server 9 (enterprise)
 ├── tally-on-mobile.html           # Tally on Mobile (Android / iOS)
