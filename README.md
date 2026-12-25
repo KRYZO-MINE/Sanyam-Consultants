@@ -71,7 +71,7 @@ For local development, VS Code **Live Server** works too. No build step or frame
 - **Business:** Sanyam Consultants
 - **Service:** Tally Certified 3-Star Sales and Implementation Partner
 - **Since:** 2004
-- **Address:** 10-A, Butani Colony, Opposite Sohan Cinema, Hisar, Haryana 125001, India
+- **Address:** 10-A, Bhutani Colony, Opposite Sohan Cinema, Hisar, Haryana 125001, India
 - **Phone:** +91 92540 07440, +91 99967 37440, +91 89506 65440, +91 72067 67999, +91 74040 20530
 - **Email:** sanyamconsultants@gmail.com
 - **Working hours:** Monday to Saturday, 9:30 AM to 6:00 PM
