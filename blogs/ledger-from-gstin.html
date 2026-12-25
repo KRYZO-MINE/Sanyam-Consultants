@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create Ledgers Automatically from GSTIN in TallyPrime | Sanyam Consultants</title>
+<meta name="description" content="Just enter GSTIN number - TallyPrime auto-fetches party legal name, address, state, PAN, tax type from GST portal. No typos, create vendor/customer ledgers in seconds.">
+<meta name="author" content="Sanyam Consultants">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#081e3c">
+<meta property="og:site_name" content="Sanyam Consultants">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://www.sanyamconsultants.com/blogs/ledger-from-gstin.html">
+<meta property="og:title" content="Create Ledgers Automatically from GSTIN in TallyPrime | Sanyam Consultants">
+<meta property="og:description" content="Just enter GSTIN number - TallyPrime auto-fetches party legal name, address, state, PAN, tax type from GST portal. No typos, create vendor/customer ledgers in seconds.">
+<meta property="og:image" content="https://www.sanyamconsultants.com/images/blogs/ledger-from-gstin-featured.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Create Ledgers Automatically from GSTIN in TallyPrime | Sanyam Consultants">
+<meta name="twitter:description" content="Just enter GSTIN number - TallyPrime auto-fetches party legal name, address, state, PAN, tax type from GST portal. No typos, create vendor/customer ledgers in seconds.">
+<meta name="twitter:image" content="https://www.sanyamconsultants.com/images/blogs/ledger-from-gstin-featured.webp">
+<link rel="canonical" href="https://www.sanyamconsultants.com/blogs/ledger-from-gstin.html">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="preload" href="../fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Create Ledgers Automatically from GSTIN in TallyPrime", "description": "Just enter GSTIN number - TallyPrime auto-fetches party legal name, address, state, PAN, tax type from GST portal. No typos, create vendor/customer ledgers in seconds.", "datePublished": "2026-08-15", "author": {"@type": "Organization", "name": "Sanyam Consultants"}, "publisher": {"@type": "LocalBusiness", "name": "Sanyam Consultants", "telephone": "+91-9254007440"}, "mainEntityOfPage": "https://www.sanyamconsultants.com/blogs/ledger-from-gstin.html", "image": "https://www.sanyamconsultants.com/images/blogs/ledger-from-gstin-featured.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "name": "Home", "item": "https://www.sanyamconsultants.com/", "position": 1}, {"@type": "ListItem", "name": "Blog", "item": "https://www.sanyamconsultants.com/blog.html", "position": 2}, {"@type": "ListItem", "name": "Create Ledgers Automatically from GSTIN in TallyPrime", "item": "https://www.sanyamconsultants.com/blogs/ledger-from-gstin.html", "position": 3}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GSTIN lookup fails saying \"Network Error\"?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the basics: verify your TallyPrime workstation has a working internet connection (open any website in a browser to confirm). Next, ensure you have completed Ctrl+K login with valid Tally Solutions credentials and that your TSS (Tally Software Services) subscription is active and not expired — you can check TSS validity under the User Profile icon in the top-right corner. If everything above checks out, the GSTN public API itself may be under scheduled maintenance or experiencing temporary downtime (GSTN runs maintenance windows mostly late at night or on weekends). Wait 15 minutes and retry — the issue almost always resolves itself without any further troubleshooting."}}, {"@type": "Question", "name": "Does this work for unregistered dealers or composition?", "acceptedAnswer": {"@type": "Answer", "text": "The \"Create from GSTIN\" feature works only for parties with a valid, active registered GSTIN on the GSTN portal. For unregistered dealers, consumers without GSTIN, or parties operating entirely below the GST threshold, create the ledger manually the traditional way — set \"Registration Type\" to Unregistered or Consumer and leave the GSTIN field blank. For Composition Scheme dealers who do hold a GSTIN, the lookup will work perfectly and the auto-populated screen will explicitly show \"Taxpayer Type: Composition\" so you can confirm scheme status at a glance."}}, {"@type": "Question", "name": "Is party mobile or email also fetched?", "acceptedAnswer": {"@type": "Answer", "text": "No, for privacy and data protection reasons the GSTN public master API intentionally does not expose taxpayer contact information — mobile numbers, email addresses, authorized signatory phone numbers, or bank details are all treated as non-public fields. Only the following data points are returned by the GSTN lookup and hence auto-filled by TallyPrime: Legal Name of Business, Trade Name (if filed separately), State & Jurisdiction, Registered Office Address, Constitution of Business (Proprietorship / Company / LLP / Partnership / Trust, etc.), PAN (derived), Date of Registration, Taxpayer Type (Regular / Composition / SEZ / TDS deductor etc.), and cancellation status. You will need to manually enter phone, email, and bank details."}}]}</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true"><symbol id="i-Archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+<symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-BadgeCheck" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-Bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-Bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+<symbol id="i-Building2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol>
+<symbol id="i-CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+<symbol id="i-CheckCircle2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-Clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-CloudCheck" viewBox="0 0 24 24"><path d="m17 15-5.5 5.5L9 18"/><path d="M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327"/></symbol>
+<symbol id="i-Factory" viewBox="0 0 24 24"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></symbol>
+<symbol id="i-FileCheck2" viewBox="0 0 24 24"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></symbol>
+<symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="i-Landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol>
+<symbol id="i-ListChecks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol>
+<symbol id="i-MapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+<symbol id="i-MessageSquareQuote" viewBox="0 0 24 24"><path d="M14 14a2 2 0 0 0 2-2V8h-2"/><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M8 14a2 2 0 0 0 2-2V8H8"/></symbol>
+<symbol id="i-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+<symbol id="i-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+<symbol id="i-Printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+<symbol id="i-QrCode" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+<symbol id="i-Server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+<symbol id="i-Signature" viewBox="0 0 24 24"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></symbol>
+<symbol id="i-Smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-Truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+<symbol id="i-UsersRound" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+<symbol id="i-Workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+<symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+<a href="#main" class="btn skip">Skip to content</a>
+<header class="site-header" id="header"><div class="wrap bar">
+ <a class="brand" href="../index.html#home" aria-label="Sanyam Consultants home"><img src="../images/monogram.webp" width="50" height="50" alt=""><span>SANYAM<small>CONSULTANTS</small></span></a>
+ <button class="menu" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-Menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-X"/></svg></button>
+ <nav class="primary" aria-label="Main" id="navLinks">
+  <a href="../index.html#home">Home</a>
+  <div class="nav-item company"><button class="nav-button" aria-expanded="false" aria-controls="company-menu">About Us <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></button>
+  <div class="drop" id="company-menu" hidden><a href="../index.html#about"><svg class="icon" aria-hidden="true"><use href="#i-Building2"/></svg>About Us</a>
+<a href="../index.html#why"><svg class="icon" aria-hidden="true"><use href="#i-BadgeCheck"/></svg>Why Choose Us</a>
+<a href="../index.html#process"><svg class="icon" aria-hidden="true"><use href="#i-Workflow"/></svg>Our Process</a>
+<a href="../index.html#industries"><svg class="icon" aria-hidden="true"><use href="#i-Factory"/></svg>Industries</a>
+<a href="../index.html#testimonials"><svg class="icon" aria-hidden="true"><use href="#i-MessageSquareQuote"/></svg>Testimonials</a>
+<a href="../index.html#areas"><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>Service Areas</a>
+<a href="../index.html#faq"><svg class="icon" aria-hidden="true"><use href="#i-CircleHelp"/></svg>FAQ</a></div></div>
+  <a href="../index.html#services">Services</a>
+  <div class="nav-item"><button class="nav-button" aria-expanded="false" aria-controls="catalog">Products <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></button>
+  <div class="drop mega" id="catalog" hidden>
+ <div class="mega-grid"><div><section><h3>Tally Software &amp; Editions</h3><a class="entry" href="../tallyprime-silver.html"><svg class="icon" aria-hidden="true"><use href="#i-Monitor"/></svg><span>TallyPrime Silver<small>Single-user license — 1 PC</small></span></a>
+<a class="entry" href="../tallyprime-gold.html"><svg class="icon" aria-hidden="true"><use href="#i-UsersRound"/></svg><span>TallyPrime Gold<small>Unlimited multi-user LAN</small></span></a>
+<a class="entry" href="../tallyprime-edit.html"><svg class="icon" aria-hidden="true"><use href="#i-CalendarDays"/></svg><span>TallyPrime Edit<small>Annual SaaS subscription</small></span></a></section>
+<section><h3>Legacy &amp; Enterprise</h3><a class="entry" href="../tally-erp9.html"><svg class="icon" aria-hidden="true"><use href="#i-Archive"/></svg><span>Tally.ERP 9<small>Legacy license &amp; support</small></span></a>
+<a class="entry" href="../tally-server9.html"><svg class="icon" aria-hidden="true"><use href="#i-Server"/></svg><span>Tally Server 9<small>Enterprise-grade server</small></span></a></section>
+<section><h3>Mobile Access</h3><a class="entry" href="../tally-on-mobile.html"><svg class="icon" aria-hidden="true"><use href="#i-Smartphone"/></svg><span>Tally on Mobile<small>Android &amp; iOS app</small></span></a></section></div><div><section><h3>AI &amp; Analytics</h3><a class="entry" href="../tallyira.html"><svg class="icon" aria-hidden="true"><use href="#i-Bot"/></svg><span>TallyiRA AI<small>AI insights and invoice import</small></span></a>
+<a class="entry" href="../blogs/tally-reports-in-browser.html"><svg class="icon" aria-hidden="true"><use href="#i-PanelsTopLeft"/></svg><span>Browser Reports<small>View from any device</small></span></a></section>
+<section><h3>Cloud &amp; Data Safety</h3><a class="entry" href="../tallydrive.html"><svg class="icon" aria-hidden="true"><use href="#i-CloudCheck"/></svg><span>TallyDrive<small>Secure cloud backup</small></span></a>
+<a class="entry" href="../blogs/scheduled-backup.html"><svg class="icon" aria-hidden="true"><use href="#i-History"/></svg><span>Scheduled Backup<small>Auto daily backups</small></span></a></section>
+<section><h3>GST &amp; Productivity</h3><a class="entry" href="../blogs/bharat-connect.html"><svg class="icon" aria-hidden="true"><use href="#i-FileCheck2"/></svg><span>Bharat Connect<small>e-Invoice &amp; e-Way Bill</small></span></a>
+<a class="entry" href="../blogs/save-view.html"><svg class="icon" aria-hidden="true"><use href="#i-Bookmark"/></svg><span>Save View<small>Custom report layouts</small></span></a></section></div><div><section><h3>Invoicing, Banking &amp; GST</h3><a class="entry" href="../blogs/qr-code-on-invoice.html"><svg class="icon" aria-hidden="true"><use href="#i-QrCode"/></svg><span>QR Code on Invoice<small>Scan &amp; pay via UPI</small></span></a>
+<a class="entry" href="../blogs/logo-signature-on-invoice.html"><svg class="icon" aria-hidden="true"><use href="#i-Signature"/></svg><span>Logo &amp; Signature<small>Brand your invoices</small></span></a>
+<a class="entry" href="../blogs/printing-templates.html"><svg class="icon" aria-hidden="true"><use href="#i-Printer"/></svg><span>Printing Templates<small>Custom print layouts</small></span></a>
+<a class="entry" href="../blogs/gstr-2a-2b-reconciliation.html"><svg class="icon" aria-hidden="true"><use href="#i-ListChecks"/></svg><span>GSTR 2A/2B Reconciliation<small>Match purchases with GST data</small></span></a>
+<a class="entry" href="../blogs/eway-bill-einvoice.html"><svg class="icon" aria-hidden="true"><use href="#i-Truck"/></svg><span>e-Invoice &amp; e-Way Bill<small>Generate from your invoices</small></span></a>
+<a class="entry" href="../blogs/connected-banking-axis-kotak-sbi-icici.html"><svg class="icon" aria-hidden="true"><use href="#i-Landmark"/></svg><span>Connected Banking<small>SBI, Axis, Kotak, ICICI</small></span></a></section></div></div>
+ <div class="mega-foot"><a class="text-link" href="../index.html#products">All Tally &amp; company products <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></a>
+ <a class="text-link" href="../tallyprime.html">Explore TallyPrime <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></a></div></div></div>
+  <a href="../index.html#areas" class="mobile-only">Service Areas</a><a href="../index.html#faq" class="mobile-only">FAQ</a>
+  <a href="../blog.html" aria-current="page">Blog</a>
+  <a href="../index.html#contact">Contact</a>
+  
+ </nav>
+ <a class="btn top-action" target="_blank" rel="noopener" href="https://wa.me/919254007440?text=Hello%20Sanyam%20Consultants%2C%20I%20would%20like%20to%20know%20more%20about%20your%20Tally%20services%20and%20solutions.%20Please%20assist%20me."><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c0-5.439 4.426-9.865 9.865-9.865 2.63 0 5.12 1.026 6.986 2.891a9.815 9.815 0 012.893 6.993c-.003 5.438-4.429 9.865-9.86 9.865z"></path></svg> Get in Touch</a>
+</div></header>
+<main id="main">
+<section class="journal article-top dark"><div class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><svg class="icon" aria-hidden="true"><use href="#i-ChevronRight"/></svg><a href="../blog.html">Blog</a><svg class="icon" aria-hidden="true"><use href="#i-ChevronRight"/></svg><span>Masters</span></nav>
+ <h1>Create Ledgers Automatically from GSTIN in TallyPrime</h1>
+ <p>Auto-Fetch Party Details from GST Portal. Enter a 15-digit GSTIN — TallyPrime pulls legal name, state, PAN, address, and tax type directly from GSTN. Zero manual entry, zero mistakes.</p>
+ <div class="meta"><span><svg class="icon" aria-hidden="true"><use href="#i-CalendarDays"/></svg>Aug 15, 2026</span><span><svg class="icon" aria-hidden="true"><use href="#i-Clock"/></svg>5 min read</span></div>
+ </div></section>
+ <div class="wrap reading">
+ <aside><nav class="toc" aria-label="Article contents"><strong>In this guide</strong><a href="#section-1">Overview</a><a href="#section-2">Key Benefits</a><a href="#section-3">Step-by-Step Guide</a><a href="#section-4">Pro Tips</a><a href="#section-5">FAQ</a></nav></aside>
+ <div class="column"><figure class="banner"><img fetchpriority="high" src="../images/blogs/ledger-from-gstin-preview.webp" width="1360" height="583" alt="TallyPrime ledger creation screen auto-filling party name, state, PAN and address from a 15-digit GSTIN with GST portal sync status"></figure><article class="post-content">
+      <h2 id="section-1">Overview</h2>
+      <p>Manually creating party ledgers — Sundry Debtors (customers) and Sundry Creditors (suppliers) — is one of the most tedious and error-prone parts of TallyPrime data entry. Each ledger takes 2 to 5 minutes to create from scratch, and every manual keystroke introduces risk: a transposed digit in the GSTIN, an accidentally selected wrong state code that causes CGST/SGST to be calculated instead of IGST (or vice versa), a PAN with one character wrong that later fails during GSTR-1 filing, or a spelling mismatch in the legal name that leads to GST reconciliation mismatches at the end of the month. TallyPrime Release 6.1 and later versions solved this problem elegantly by adding the <strong>"Create from GSTIN"</strong> feature, which performs a real-time GSTN public API lookup right from within the ledger creation screen. Simply enter the 15-digit GSTIN of the party, and within seconds TallyPrime pulls back and auto-fills the Legal Name of Business, Trade Name (if different from legal name), the correct State &amp; Jurisdiction derived from the first two digits, the PAN (automatically extracted from the 3rd to 12th characters of the valid GSTIN), the Constitution Type (Proprietorship, Partnership, Private Limited Company, LLP, Public Sector Undertaking, etc.), and even the Registered Office Address as recorded on the GST portal. No more manual double-checking of state codes or cross-referencing PAN cards — TallyPrime gives you GSTN-verified data in one click.</p>
+
+      <h2 id="section-2">Key Benefits</h2>
+      <div class="post-benefits-grid">
+        <div class="post-benefit">
+          <svg class="icon" aria-hidden="true"><use href="#i-CheckCircle2"></use></svg><div>
+            <h3>Zero Typo Errors</h3>
+            <p>No more wrong GSTIN digits, misspelled legal names, or incorrect PAN. Data comes directly from GSTN records — fully verified.</p>
+          </div>
+        </div>
+        <div class="post-benefit">
+          <svg class="icon" aria-hidden="true"><use href="#i-CheckCircle2"></use></svg><div>
+            <h3>Correct Tax Calculation</h3>
+            <p>State auto-selected from first 2 GSTIN digits ensures IGST is applied for inter-state and CGST+SGST for intra-state — every single time.</p>
+          </div>
+        </div>
+        <div class="post-benefit">
+          <svg class="icon" aria-hidden="true"><use href="#i-CheckCircle2"></use></svg><div>
+            <h3>Create in Under 10 Seconds</h3>
+            <p>2–5 minutes of manual typing reduced to less than 10 seconds. Create 50 supplier ledgers in the time it used to take to create two.</p>
+          </div>
+        </div>
+        <div class="post-benefit">
+          <svg class="icon" aria-hidden="true"><use href="#i-CheckCircle2"></use></svg><div>
+            <h3>GSTN Verified Data</h3>
+            <p>Data is not user-entered guesswork — it is a real-time GSTN lookup. Invalid or cancelled GSTINs are rejected with a red error flag.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="section-3">Step-by-Step Guide</h2>
+      <div class="post-steps">
+        <div class="post-step">
+          <div class="post-step-num">1</div>
+          <div class="post-step-text">
+            <h3>Press Ctrl+K Login &amp; Ensure Internet Connection</h3>
+            <p>Open your company in TallyPrime. Press <strong>Ctrl+K</strong> (Login) and sign in with your Tally Solutions account credentials. An active internet connection on the Tally workstation is mandatory because the GSTN API lookup runs over secured HTTPS to Tally's cloud servers. Confirm you see your profile name and valid TSS status in the top-right user icon before proceeding.</p>
+          </div>
+        </div>
+        <div class="post-step">
+          <div class="post-step-num">2</div>
+          <div class="post-step-text">
+            <h3>Navigate to Create Ledger Screen</h3>
+            <p>From the Gateway of Tally, go to <strong>Create → Ledger</strong> to open a blank ledger creation form. Alternatively, use the faster Go To shortcut: press <strong>Alt+G</strong>, type <em>"Create Master"</em>, select the option, and then type <em>"Ledger"</em>. Either path lands you on the same ledger creation screen.</p>
+          </div>
+        </div>
+        <div class="post-step">
+          <div class="post-step-num">3</div>
+          <div class="post-step-text">
+            <h3>Press Ctrl+I or Click "Fetch from GSTIN"</h3>
+            <p>With your cursor blinking in the <strong>Name</strong> field (or anywhere on the ledger form), press the keyboard shortcut <strong>Ctrl+I</strong> — this is the dedicated "Fetch from GSTIN" accelerator. You can also click the blue "<strong>Fetch from GSTIN</strong>" button that appears in the right-hand sidebar pane of the ledger creation screen. A dedicated pop-up dialog will appear.</p>
+          </div>
+        </div>
+        <div class="post-step">
+          <div class="post-step-num">4</div>
+          <div class="post-step-text">
+            <h3>Enter 15-Digit GSTIN and Click Submit</h3>
+            <p>In the "<strong>Create Ledger from GSTIN</strong>" pop-up, type or paste the full 15-character alphanumeric GSTIN of your supplier or customer. A valid GSTIN always follows the pattern: 2-digit state code + 10-char PAN + 1 entity code + 1 blank ('Z') + 1 checksum digit. As a practice example, try the sample GSTIN <strong>06AABCU9605R1ZZ</strong> (Haryana state code). Press <strong>Enter</strong> or click the <strong>Submit</strong> button.</p>
+          </div>
+        </div>
+        <div class="post-step">
+          <div class="post-step-num">5</div>
+          <div class="post-step-text">
+            <h3>Wait for GSTN API Response &amp; Verify Status</h3>
+            <p>TallyPrime now makes a secure outbound call to the GSTN public master API and fetches the live registration record in 2 to 3 seconds. A <span>green check mark</span> and success message means the GSTIN is valid, active, and in good standing on the portal. A <span>red error message</span> indicates an invalid, cancelled, revoked, or surrendered GSTIN — in which case re-check each digit carefully before retrying.</p>
+          </div>
+        </div>
+        <div class="post-step">
+          <div class="post-step-num">6</div>
+          <div class="post-step-text">
+            <h3>Review the Auto-Populated Ledger Fields</h3>
+            <p>Close the pop-up and notice that your previously blank ledger form is now fully populated: the <strong>Name</strong> field contains the Legal Business Name as per GSTN records (you can edit this to a shorter nickname or trade name for internal convenience), the <strong>Under</strong> group is intelligently suggested as Sundry Creditor or Sundry Debtor based on creation context, <strong>State</strong> is auto-filled correctly, the <strong>GST Registration Type</strong> shows Regular or Composition, the <strong>PAN / IT No.</strong> is extracted from the GSTIN, and the <strong>Registered Office Address</strong> is pre-filled from portal data.</p>
+          </div>
+        </div>
+        <div class="post-step">
+          <div class="post-step-num">7</div>
+          <div class="post-step-text">
+            <h3>Add Optional Details &amp; Save with Ctrl+A</h3>
+            <p>Optionally fill in supplementary fields that GSTN does not expose: bank account details, default credit limit, contact person name, mobile number, email, and payment terms. Verify once that the GST Registration Type (Regular vs Composition) and the State selection match your knowledge of the party. Finally press <strong>Ctrl+A</strong> (or click Accept) to save the ledger. The party master is created instantly and is immediately available for use in sales or purchase vouchers.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="section-4">Pro Tips</h2>
+      <div class="post-box">
+        <h3>Pro Tips from Tally Experts at Sanyam Consultants</h3>
+        <ul>
+          <li><strong>Bulk Import with GSTIN Column:</strong> If you are importing a large list of customers or suppliers from an Excel sheet, use the standard <strong>Import Masters</strong> feature (Gateway → Import of Data → Masters) and include a dedicated "GSTIN" column in your template. TallyPrime will perform a partial GSTN lookup for validation purposes during import and will flag invalid rows for correction before committing.</li>
+          <li><strong>Verify Composition vs Regular Scheme:</strong> Always double-check the auto-populated <strong>GST Registration Type</strong> field. Input tax credit (ITC) eligibility and GSTR filing obligation depend entirely on whether the counterparty is Regular or Composition. An incorrect type here means wrong GST treatment on vouchers and ultimately mismatches in your GSTR-2A/2B reconciliation.</li>
+          <li><strong>Build Ctrl+I Muscle Memory:</strong> When creating multiple ledgers back-to-back in a single data entry session, train yourself to press <strong>Ctrl+I</strong> the moment you land on the ledger screen rather than reaching for the sidebar button. This shortcut shaves off a couple of seconds per ledger and feels very natural once repeated a few times.</li>
+          <li><strong>Save GSTINs in Phone Contacts:</strong> Save frequently-used party GSTINs in the "Notes" or "Company" field of your smartphone contacts. When a vendor or customer calls and you need to create their ledger on the fly during voucher entry, simply copy-paste the GSTIN from your contact app instead of hunting for it in emails or paper invoices.</li>
+        </ul>
+      </div>
+
+      <h2 id="section-5">FAQ</h2>
+      <div class="questions"><div class="question">
+ <h3><button aria-expanded="true" aria-controls="answer-0">GSTIN lookup fails saying "Network Error"?<span aria-hidden="true"></span></button></h3>
+ <div class="answer" id="answer-0"><div><p>Start with the basics: verify your TallyPrime workstation has a working internet connection (open any website in a browser to confirm). Next, ensure you have completed <strong>Ctrl+K</strong> login with valid Tally Solutions credentials and that your TSS (Tally Software Services) subscription is active and not expired — you can check TSS validity under the User Profile icon in the top-right corner. If everything above checks out, the GSTN public API itself may be under scheduled maintenance or experiencing temporary downtime (GSTN runs maintenance windows mostly late at night or on weekends). Wait 15 minutes and retry — the issue almost always resolves itself without any further troubleshooting.</p></div></div>
+</div>
+<div class="question">
+ <h3><button aria-expanded="true" aria-controls="answer-1">Does this work for unregistered dealers or composition?<span aria-hidden="true"></span></button></h3>
+ <div class="answer" id="answer-1"><div><p>The "Create from GSTIN" feature works <strong>only for parties with a valid, active registered GSTIN</strong> on the GSTN portal. For unregistered dealers, consumers without GSTIN, or parties operating entirely below the GST threshold, create the ledger manually the traditional way — set "Registration Type" to <strong>Unregistered</strong> or <strong>Consumer</strong> and leave the GSTIN field blank. For Composition Scheme dealers who <em>do</em> hold a GSTIN, the lookup will work perfectly and the auto-populated screen will explicitly show "<strong>Taxpayer Type: Composition</strong>" so you can confirm scheme status at a glance.</p></div></div>
+</div>
+<div class="question">
+ <h3><button aria-expanded="true" aria-controls="answer-2">Is party mobile or email also fetched?<span aria-hidden="true"></span></button></h3>
+ <div class="answer" id="answer-2"><div><p><strong>No</strong>, for privacy and data protection reasons the GSTN public master API intentionally does <em>not</em> expose taxpayer contact information — mobile numbers, email addresses, authorized signatory phone numbers, or bank details are all treated as non-public fields. Only the following data points are returned by the GSTN lookup and hence auto-filled by TallyPrime: Legal Name of Business, Trade Name (if filed separately), State &amp; Jurisdiction, Registered Office Address, Constitution of Business (Proprietorship / Company / LLP / Partnership / Trust, etc.), PAN (derived), Date of Registration, Taxpayer Type (Regular / Composition / SEZ / TDS deductor etc.), and cancellation status. You will need to manually enter phone, email, and bank details.</p></div></div>
+</div>
+</div><div class="post-bottom-nav">
+        <a href="../blog.html" class="text-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          Back to Blog
+        </a>
+        <a href="../index.html#contact" class="btn">
+          Need Help with Tally Setup? Contact Us
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </a>
+      </div>
+
+    </article></div>
+ </div>
+ <section class="band tint"><div class="wrap"><div class="intro"><span class="kicker">More from the blog</span><h2>Related articles</h2></div>
+ <div class="grid"><article class="blog-card" data-category="GST">
+ <div class="cover"><img loading="lazy" src="../images/blogs/bharat-connect-preview-small.webp" width="720" height="309" alt="Bharat Connect preview"></div>
+ <div class="synopsis"><div class="meta"><span>GST</span><span>Aug 27, 2026</span></div>
+ <h3><a href="bharat-connect.html">Bharat Connect in TallyPrime: e-Invoicing Made Easy</a></h3>
+ <p>Bharat Connect gives you 1-click direct e-invoice &amp; e-way bill generation from Tally without any third-party portals. Setup, register GSTIN and generate IRNs instantly.</p>
+ <span class="text-link">Read guide <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></span></div></article>
+<article class="blog-card" data-category="GST">
+ <div class="cover"><img loading="lazy" src="../images/blogs/eway-bill-einvoice-preview-small.webp" width="720" height="360" alt="E-Way Bill and E-Invoice generation IRN preview in TallyPrime"></div>
+ <div class="synopsis"><div class="meta"><span>GST</span><span>Aug 17, 2026</span></div>
+ <h3><a href="eway-bill-einvoice.html">E-Way Bill &amp; E-Invoice: Generation &amp; Cancellation</a></h3>
+ <p>Generate IRN, QR code and signed e-invoice PDF with e-way bill in one click. Learn bulk generation, cancellation of IRN, rejection handling and GST portal sync.</p>
+ <span class="text-link">Read guide <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></span></div></article>
+<article class="blog-card" data-category="GST">
+ <div class="cover"><img loading="lazy" src="../images/blogs/gstr-2a-2b-reconciliation-preview-small.webp" width="720" height="360" alt="GSTR 2A and GSTR 2B Reconciliation TallyPrime screen preview"></div>
+ <div class="synopsis"><div class="meta"><span>GST</span><span>Aug 19, 2026</span></div>
+ <h3><a href="gstr-2a-2b-reconciliation.html">GSTR 2A &amp; GSTR 2B Reconciliation in TallyPrime</a></h3>
+ <p>Claim 100% ITC by matching purchase books with GSTR 2A/2B downloads. Auto detect mismatches, missing invoices, amendments and prepare reversal statements before filing.</p>
+ <span class="text-link">Read guide <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></span></div></article></div></div></section>
+</main>
+<footer class="dark footer"><div class="wrap">
+ <div class="footer-grid"><div><a class="brand" href="../index.html#home" aria-label="Sanyam Consultants home"><img src="../images/monogram.webp" width="50" height="50" alt=""><span>SANYAM<small>CONSULTANTS</small></span></a>
+ <p>Tally Certified 3-Star sales and implementation partner since 2004. We help businesses in Hisar, Haryana and beyond manage their accounts with Tally.</p>
+ <div class="social">
+          <a href="https://www.facebook.com/sanjaymehtatally" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+          <a href="https://www.instagram.com/sanyamconsultants/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="https://www.youtube.com/@SanjayMehtahisar" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.4-5.1c-.2-.8-.8-1.4-1.6-1.6C19.4 5 12 5 12 5s-7.4 0-9 .3c-.8.2-1.4.8-1.6 1.6C1 8.5 1 12 1 12s0 3.5.4 5.1c.2.8.8 1.4 1.6 1.6 1.6.3 9 .3 9 .3s7.4 0 9-.3c.8-.2 1.4-.8 1.6-1.6.4-1.6.4-5.1.4-5.1zM10 15.5v-7l6 3.5-6 3.5z"></path></svg>
+          </a>
+        </div></div>
+ <div><h3>Quick links</h3><div class="quick"><a href="../index.html#about">About Us</a>
+<a href="../index.html#why">Why Choose Us</a>
+<a href="../index.html#process">Our Process</a>
+<a href="../index.html#industries">Industries</a>
+<a href="../index.html#testimonials">Testimonials</a>
+<a href="../index.html#areas">Service Areas</a>
+<a href="../index.html#faq">FAQ</a>
+<a href="../index.html#services">Services</a>
+<a href="../blog.html">Blog</a>
+<a href="../index.html#contact">Contact</a></div></div>
+ <div><h3>Tally Certified services</h3><a href="../index.html#services">Tally Sales</a>
+<a href="../index.html#services">Implementation</a>
+<a href="../index.html#services">Training</a>
+<a href="../index.html#services">Support</a>
+<a href="../index.html#services">AMC Services</a>
+<a href="../index.html#services">Business Consulting</a><a href="../index.html#products">All products</a></div>
+ <div><h3>Contact</h3><address>10-A, Butani Colony, Opposite Sohan Cinema, Hisar, Haryana 125001</address><div class="numbers"><a href="tel:9254007440">9254007440</a>
+<a href="tel:9996737440">9996737440</a>
+<a href="tel:8950665440">8950665440</a>
+<a href="tel:7206767999">7206767999</a>
+<a href="tel:7404020530">7404020530</a></div><a href="mailto:sanyamconsultants@gmail.com">sanyamconsultants@gmail.com</a><p>Monday to Saturday, 9:30 AM to 6:00 PM</p></div></div>
+ <div class="lower"><span>© 2026 Sanyam Consultants. All rights reserved.</span><span>Tally Certified 3-Star Partner in Hisar, Haryana</span><span>Made by <a href="https://www.kryzo.space" target="_blank" rel="noopener noreferrer">Kryzo</a></span></div>
+</div></footer>
+<a class="whatsapp" href="https://wa.me/919254007440?text=Hello%20Sanyam%20Consultants%2C%20I%20would%20like%20to%20discuss%20a%20Tally%20solution%20for%20my%20business." aria-label="Chat with Sanyam Consultants on WhatsApp" target="_blank" rel="noopener" data-whatsapp-message="general"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c0-5.439 4.426-9.865 9.865-9.865 2.63 0 5.12 1.026 6.986 2.891a9.815 9.815 0 012.893 6.993c-.003 5.438-4.429 9.865-9.86 9.865z"></path></svg></a>
+</body>
+</html>
