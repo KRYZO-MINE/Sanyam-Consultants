@@ -1,5 +1,7 @@
 # Sanyam Consultants Website
 
+![Sanyam Consultants Website](https://files.catbox.moe/fvliwl.jpg)
+
 Official website for **Sanyam Consultants**, a Tally Certified 3-Star Sales & Implementation Partner based in Hisar, Haryana — serving businesses across the region since 2004.
 
 The site is a fast, framework-free static build covering the homepage, dedicated product landing pages, and a full blog/knowledge base with SEO-ready markup.
